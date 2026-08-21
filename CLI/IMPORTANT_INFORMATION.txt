@@ -1,0 +1,31 @@
+EXEDRA PROFILE SWITCHER CLI - IMPORTANT INFORMATION
+
+Version: 0.1.0-alpha
+Author: EmiiBytee
+Platform: Windows
+
+This bundle contains both the Python and PowerShell CLI editions.
+
+What it does:
+- Switches between local Magia Exedra Global/Japan profiles.
+- Works with folders under:
+  %USERPROFILE%\AppData\LocalLow\Aniplex
+- Uses conservative rename/move operations.
+- Shares state/logs with the GUI edition.
+
+What it does NOT do:
+- Does not edit save/profile contents.
+- Does not inject code into the game.
+- Does not modify the game executable.
+- Does not bypass authentication, networking, anti-cheat, or servers.
+- Does not upload account/profile data.
+
+Important:
+- Always close Magia Exedra before switching profiles.
+- Link your account before switching servers.
+- Keep backups of important data.
+
+Unofficial fan-made utility.
+Not affiliated with Aniplex or the developers/publishers of Magia Exedra.
+
+See README_CLI.md for full documentation.

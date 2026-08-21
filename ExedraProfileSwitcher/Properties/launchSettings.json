@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "ExedraProfileSwitcher (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "ExedraProfileSwitcher (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}

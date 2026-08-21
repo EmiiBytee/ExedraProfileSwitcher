@@ -1,0 +1,807 @@
+<Window
+    x:Class="ExedraProfileSwitcher.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Grid
+        x:Name="RootGrid"
+        Background="Transparent"
+        Loaded="RootGrid_Loaded">
+
+        <Grid.Resources>
+
+            <ResourceDictionary>
+
+                <ResourceDictionary.ThemeDictionaries>
+
+                    <ResourceDictionary x:Key="Dark">
+
+                        <SolidColorBrush
+                            x:Key="GlassCardBrush"
+                            Color="#20000000"/>
+
+                        <SolidColorBrush
+                            x:Key="GlassCardStrokeBrush"
+                            Color="#24FFFFFF"/>
+
+                    </ResourceDictionary>
+
+                    <ResourceDictionary x:Key="Light">
+
+                        <SolidColorBrush
+                            x:Key="GlassCardBrush"
+                            Color="#20FFFFFF"/>
+
+                        <SolidColorBrush
+                            x:Key="GlassCardStrokeBrush"
+                            Color="#24000000"/>
+
+                    </ResourceDictionary>
+
+                </ResourceDictionary.ThemeDictionaries>
+
+            </ResourceDictionary>
+
+        </Grid.Resources>
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="44"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Title bar -->
+        <Grid
+            x:Name="AppTitleBar"
+            Grid.Row="0"
+            Height="44"
+            Padding="14,0,150,0"
+            Background="Transparent">
+
+            <StackPanel
+                Orientation="Horizontal"
+                Spacing="9"
+                VerticalAlignment="Center">
+
+                <Image
+                    Width="28"
+                    Height="28"
+                    Stretch="Uniform"
+                    Source="ms-appx:///Assets/TitleBarLogo.png"/>
+
+                <TextBlock
+                    Text="Exedra Profile Switcher"
+                    FontSize="13"
+                    FontWeight="SemiBold"
+                    VerticalAlignment="Center"/>
+
+            </StackPanel>
+
+        </Grid>
+
+        <!-- Navigation -->
+        <NavigationView
+            x:Name="MainNavigationView"
+            Grid.Row="1"
+            Background="Transparent"
+            PaneDisplayMode="LeftCompact"
+            CompactPaneLength="48"
+            OpenPaneLength="220"
+            IsPaneOpen="False"
+            IsPaneToggleButtonVisible="True"
+            IsBackButtonVisible="Collapsed"
+            IsSettingsVisible="True"
+            AlwaysShowHeader="False"
+            SelectionChanged="MainNavigationView_SelectionChanged">
+
+            <NavigationView.MenuItems>
+
+                <NavigationViewItem
+                    x:Name="HomeNavItem"
+                    Content="Home"
+                    Tag="home"
+                    IsSelected="True">
+
+                    <NavigationViewItem.Icon>
+                        <SymbolIcon Symbol="Home"/>
+                    </NavigationViewItem.Icon>
+
+                </NavigationViewItem>
+
+            </NavigationView.MenuItems>
+
+            <Grid Background="Transparent">
+
+                <!-- HOME -->
+                <ScrollViewer
+                    x:Name="DashboardView"
+                    Background="Transparent"
+                    VerticalScrollBarVisibility="Auto"
+                    HorizontalScrollBarVisibility="Disabled">
+
+                    <ScrollViewer.RenderTransform>
+                        <TranslateTransform X="0"/>
+                    </ScrollViewer.RenderTransform>
+
+                    <Grid
+                        Padding="34,26,34,60"
+                        Background="Transparent"
+                        HorizontalAlignment="Stretch">
+
+                        <StackPanel
+                            HorizontalAlignment="Stretch"
+                            Spacing="22">
+
+                            <StackPanel Spacing="4">
+
+                                <TextBlock
+                                    Text="Profile Switcher"
+                                    FontSize="30"
+                                    FontWeight="SemiBold"/>
+
+                                <TextBlock
+                                    Text="Manage your Global and Japanese Magia Exedra profiles."
+                                    FontSize="14"
+                                    Opacity="0.68"/>
+
+                            </StackPanel>
+
+                            <!-- Profile -->
+                            <Border
+                                Padding="22"
+                                CornerRadius="12"
+                                Background="{ThemeResource GlassCardBrush}"
+                                BorderBrush="{ThemeResource GlassCardStrokeBrush}"
+                                BorderThickness="1">
+
+                                <Grid ColumnSpacing="36">
+
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="0.9*"/>
+                                        <ColumnDefinition Width="1.35*"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <StackPanel
+                                        Grid.Column="0"
+                                        Spacing="5"
+                                        VerticalAlignment="Center">
+
+                                        <TextBlock
+                                            Text="CURRENT PROFILE"
+                                            FontSize="10"
+                                            FontWeight="SemiBold"
+                                            Opacity="0.58"/>
+
+                                        <TextBlock
+                                            x:Name="CurrentProfileText"
+                                            Text="Not configured"
+                                            FontSize="32"
+                                            FontWeight="SemiBold"/>
+
+                                        <TextBlock
+                                            x:Name="CurrentProfileSubtitleText"
+                                            Text="Checking profile state..."
+                                            FontSize="12"
+                                            Opacity="0.66"
+                                            TextWrapping="Wrap"/>
+
+                                    </StackPanel>
+
+                                    <StackPanel
+                                        Grid.Column="1"
+                                        Spacing="8"
+                                        VerticalAlignment="Center">
+
+                                        <TextBlock
+                                            Text="Switch profile"
+                                            FontSize="13"
+                                            FontWeight="SemiBold"/>
+
+                                        <Grid ColumnSpacing="10">
+
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="160"/>
+                                            </Grid.ColumnDefinitions>
+
+                                            <ComboBox
+                                                x:Name="ProfileSelector"
+                                                Grid.Column="0"
+                                                Height="42"
+                                                HorizontalAlignment="Stretch"
+                                                PlaceholderText="Select a server"
+                                                SelectionChanged="ProfileSelector_SelectionChanged">
+
+                                                <ComboBoxItem
+                                                    Content="Global server"
+                                                    Tag="Global"/>
+
+                                                <ComboBoxItem
+                                                    Content="Japan server"
+                                                    Tag="Japan"/>
+
+                                            </ComboBox>
+
+                                            <Button
+                                                x:Name="ProfileSwitchButton"
+                                                Grid.Column="1"
+                                                Height="42"
+                                                Content="Switch profile"
+                                                HorizontalAlignment="Stretch"
+                                                Click="ProfileSwitchButton_Click"/>
+
+                                        </Grid>
+
+                                        <TextBlock
+                                            x:Name="ProfileAvailabilityText"
+                                            Text="Checking available profiles..."
+                                            FontSize="11"
+                                            Opacity="0.56"
+                                            TextWrapping="Wrap"/>
+
+                                    </StackPanel>
+
+                                </Grid>
+
+                            </Border>
+
+                            <!-- Pending -->
+                            <Button
+                                x:Name="PendingSetupButton"
+                                Content="⚠  Finish profile setup"
+                                Height="44"
+                                CornerRadius="8"
+                                HorizontalAlignment="Stretch"
+                                Visibility="Collapsed"
+                                Click="PendingSetupButton_Click"/>
+
+                            <!-- Game -->
+                            <StackPanel Spacing="10">
+
+                                <TextBlock
+                                    Text="Game"
+                                    FontSize="18"
+                                    FontWeight="SemiBold"/>
+
+                                <Border
+                                    Padding="20"
+                                    CornerRadius="12"
+                                    Background="{ThemeResource GlassCardBrush}"
+                                    BorderBrush="{ThemeResource GlassCardStrokeBrush}"
+                                    BorderThickness="1">
+
+                                    <Grid ColumnSpacing="18">
+
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="200"/>
+                                        </Grid.ColumnDefinitions>
+
+                                        <Ellipse
+                                            x:Name="GameStatusIndicator"
+                                            Grid.Column="0"
+                                            Width="11"
+                                            Height="11"
+                                            VerticalAlignment="Center"/>
+
+                                        <StackPanel
+                                            Grid.Column="1"
+                                            Spacing="3"
+                                            VerticalAlignment="Center">
+
+                                            <TextBlock
+                                                x:Name="GameStatusText"
+                                                Text="Checking Magia Exedra..."
+                                                FontSize="14"
+                                                FontWeight="SemiBold"/>
+
+                                            <TextBlock
+                                                x:Name="GameStatusSubtitleText"
+                                                Text="Checking process state..."
+                                                FontSize="12"
+                                                Opacity="0.58"
+                                                TextWrapping="Wrap"/>
+
+                                        </StackPanel>
+
+                                        <Button
+                                            x:Name="LaunchButton"
+                                            Grid.Column="2"
+                                            Height="42"
+                                            HorizontalAlignment="Stretch"
+                                            Style="{StaticResource AccentButtonStyle}"
+                                            Click="LaunchButton_Click">
+
+                                            <StackPanel
+                                                Orientation="Horizontal"
+                                                Spacing="7"
+                                                HorizontalAlignment="Center">
+
+                                                <FontIcon
+                                                    Glyph="&#xE768;"
+                                                    FontSize="14"/>
+
+                                                <TextBlock
+                                                    Text="Launch Magia Exedra"
+                                                    FontSize="13"
+                                                    FontWeight="SemiBold"/>
+
+                                            </StackPanel>
+
+                                        </Button>
+
+                                    </Grid>
+
+                                </Border>
+
+                            </StackPanel>
+
+                            <InfoBar
+                                x:Name="StatusInfoBar"
+                                IsOpen="False"
+                                IsClosable="True"
+                                Closing="InfoBar_Closing"/>
+
+                            <Border
+                                Padding="14,12"
+                                CornerRadius="8"
+                                HorizontalAlignment="Stretch">
+
+                                <StackPanel
+                                    Orientation="Horizontal"
+                                    HorizontalAlignment="Center"
+                                    Spacing="9">
+
+                                    <FontIcon
+                                        Glyph="&#xE7BA;"
+                                        FontSize="15"/>
+
+                                    <TextBlock
+                                        Text="Close Magia Exedra before switching profiles."
+                                        FontSize="14"
+                                        FontWeight="SemiBold"
+                                        Opacity="0.82"
+                                        VerticalAlignment="Center"/>
+
+                                </StackPanel>
+
+                            </Border>
+
+                        </StackPanel>
+
+                    </Grid>
+
+                </ScrollViewer>
+
+                <!-- SETTINGS -->
+                <ScrollViewer
+                    x:Name="SettingsView"
+                    Visibility="Collapsed"
+                    Background="Transparent"
+                    VerticalScrollBarVisibility="Auto"
+                    HorizontalScrollBarVisibility="Disabled">
+
+                    <ScrollViewer.RenderTransform>
+                        <TranslateTransform X="0"/>
+                    </ScrollViewer.RenderTransform>
+
+                    <Grid
+                        Padding="34,26,34,60"
+                        Background="Transparent"
+                        HorizontalAlignment="Stretch">
+
+                        <StackPanel
+                            HorizontalAlignment="Stretch"
+                            Spacing="22">
+
+                            <StackPanel Spacing="4">
+
+                                <TextBlock
+                                    Text="Settings"
+                                    FontSize="30"
+                                    FontWeight="SemiBold"/>
+
+                                <TextBlock
+                                    Text="Configure Exedra Profile Switcher."
+                                    FontSize="14"
+                                    Opacity="0.68"/>
+
+                            </StackPanel>
+
+                            <!-- First row -->
+                            <Grid ColumnSpacing="16">
+
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="1.3*"/>
+                                    <ColumnDefinition Width="1*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <!-- Profile folder -->
+                                <Border
+                                    Grid.Column="0"
+                                    Padding="20"
+                                    CornerRadius="12"
+                                    Background="{ThemeResource GlassCardBrush}"
+                                    BorderBrush="{ThemeResource GlassCardStrokeBrush}"
+                                    BorderThickness="1">
+
+                                    <Grid ColumnSpacing="18">
+
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+
+                                        <StackPanel
+                                            Grid.Column="0"
+                                            Spacing="6"
+                                            VerticalAlignment="Center">
+
+                                            <TextBlock
+                                                Text="Profile data folder"
+                                                FontSize="15"
+                                                FontWeight="SemiBold"/>
+
+                                            <TextBlock
+                                                Text="Folder used by Magia Exedra for local profile data."
+                                                FontSize="11"
+                                                Opacity="0.58"
+                                                TextWrapping="Wrap"/>
+
+                                            <TextBlock
+                                                x:Name="DataFolderPathText"
+                                                Text="Checking..."
+                                                FontSize="11"
+                                                Opacity="0.76"
+                                                TextWrapping="Wrap"/>
+
+                                        </StackPanel>
+
+                                        <Button
+                                            x:Name="OpenProfilesFolderButton"
+                                            Grid.Column="1"
+                                            Content="Open folder"
+                                            VerticalAlignment="Center"
+                                            Click="OpenProfilesFolderButton_Click"/>
+
+                                    </Grid>
+
+                                </Border>
+
+                                <!-- About / developer -->
+                                <Border
+                                    Grid.Column="1"
+                                    Padding="20"
+                                    CornerRadius="12"
+                                    Background="{ThemeResource GlassCardBrush}"
+                                    BorderBrush="{ThemeResource GlassCardStrokeBrush}"
+                                    BorderThickness="1">
+
+                                    <StackPanel Spacing="11">
+
+                                        <StackPanel Spacing="5">
+
+                                            <TextBlock
+                                                Text="Exedra Profile Switcher"
+                                                FontSize="15"
+                                                FontWeight="SemiBold"/>
+
+                                            <TextBlock
+                                                x:Name="VersionText"
+                                                Text="Version 0.1.0-alpha"
+                                                FontSize="12"
+                                                FontWeight="SemiBold"
+                                                Opacity="0.76"/>
+
+                                            <TextBlock
+                                                Text="A lightweight local profile manager for Magia Exedra."
+                                                FontSize="11"
+                                                Opacity="0.58"
+                                                TextWrapping="Wrap"/>
+
+                                        </StackPanel>
+
+                                        <Rectangle
+                                            Height="1"
+                                            HorizontalAlignment="Stretch"
+                                            Fill="{ThemeResource GlassCardStrokeBrush}"
+                                            Opacity="0.7"/>
+
+                                        <StackPanel Spacing="3">
+
+                                            <TextBlock
+                                                Text="Unofficial fan-made utility."
+                                                FontSize="11"
+                                                FontWeight="SemiBold"
+                                                Opacity="0.78"/>
+
+                                            <TextBlock
+                                                Text="Not affiliated with Aniplex or the developers/publishers of Magia Exedra."
+                                                FontSize="10"
+                                                Opacity="0.50"
+                                                TextWrapping="Wrap"/>
+
+                                        </StackPanel>
+
+                                        <StackPanel Spacing="7">
+
+                                            <TextBlock
+                                                Text="Developer · EmiiBytee"
+                                                FontSize="11"
+                                                FontWeight="SemiBold"
+                                                Opacity="0.72"/>
+
+                                            <StackPanel
+                                                Orientation="Horizontal"
+                                                Spacing="6">
+
+                                                <!-- TikTok -->
+                                                <Button
+                                                    x:Name="TikTokButton"
+                                                    Width="42"
+                                                    Height="42"
+                                                    Padding="9"
+                                                    Background="Transparent"
+                                                    BorderBrush="Transparent"
+                                                    BorderThickness="0"
+                                                    CornerRadius="9"
+                                                    Opacity="0.72"
+                                                    Click="TikTokButton_Click"
+                                                    ToolTipService.ToolTip="TikTok">
+
+                                                    <BitmapIcon
+                                                        Width="22"
+                                                        Height="22"
+                                                        UriSource="ms-appx:///Assets/Social/tiktok.png"
+                                                        ShowAsMonochrome="True"
+                                                        Foreground="{ThemeResource TextFillColorPrimaryBrush}"/>
+
+                                                </Button>
+
+                                                <!-- X / Twitter -->
+                                                <Button
+                                                    x:Name="TwitterButton"
+                                                    Width="42"
+                                                    Height="42"
+                                                    Padding="9"
+                                                    Background="Transparent"
+                                                    BorderBrush="Transparent"
+                                                    BorderThickness="0"
+                                                    CornerRadius="9"
+                                                    Opacity="0.72"
+                                                    Click="TwitterButton_Click"
+                                                    ToolTipService.ToolTip="X (Twitter)">
+
+                                                    <BitmapIcon
+                                                        Width="22"
+                                                        Height="22"
+                                                        UriSource="ms-appx:///Assets/Social/x.png"
+                                                        ShowAsMonochrome="True"
+                                                        Foreground="{ThemeResource TextFillColorPrimaryBrush}"/>
+
+                                                </Button>
+
+                                                <!-- GitHub -->
+                                                <Button
+                                                    x:Name="GitHubButton"
+                                                    Width="42"
+                                                    Height="42"
+                                                    Padding="9"
+                                                    Background="Transparent"
+                                                    BorderBrush="Transparent"
+                                                    BorderThickness="0"
+                                                    CornerRadius="9"
+                                                    Opacity="0.72"
+                                                    Click="GitHubButton_Click"
+                                                    ToolTipService.ToolTip="GitHub">
+
+                                                    <BitmapIcon
+                                                        Width="22"
+                                                        Height="22"
+                                                        UriSource="ms-appx:///Assets/Social/github.png"
+                                                        ShowAsMonochrome="True"
+                                                        Foreground="{ThemeResource TextFillColorPrimaryBrush}"/>
+
+                                                </Button>
+
+                                            </StackPanel>
+
+                                        </StackPanel>
+
+                                    </StackPanel>
+
+                                </Border>
+
+                            </Grid>
+
+                            <!-- Second row -->
+                            <Grid ColumnSpacing="16">
+
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="1.4*"/>
+                                    <ColumnDefinition Width="1*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <!-- Profile identification -->
+                                <Border
+                                    Grid.Column="0"
+                                    Padding="20"
+                                    CornerRadius="12"
+                                    Background="{ThemeResource GlassCardBrush}"
+                                    BorderBrush="{ThemeResource GlassCardStrokeBrush}"
+                                    BorderThickness="1">
+
+                                    <Grid ColumnSpacing="18">
+
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+
+                                        <StackPanel
+                                            Grid.Column="0"
+                                            Spacing="6">
+
+                                            <TextBlock
+                                                Text="Profile identification"
+                                                FontSize="15"
+                                                FontWeight="SemiBold"/>
+
+                                            <TextBlock
+                                                Text="Server currently assigned to the active MadokaExedra folder."
+                                                FontSize="11"
+                                                Opacity="0.58"
+                                                TextWrapping="Wrap"/>
+
+                                            <TextBlock
+                                                x:Name="SettingsCurrentProfileText"
+                                                Text="Checking..."
+                                                FontSize="13"
+                                                FontWeight="SemiBold"
+                                                Opacity="0.82"/>
+
+                                        </StackPanel>
+
+                                        <Button
+                                            x:Name="ReidentifyProfileButton"
+                                            Grid.Column="1"
+                                            Content="Re-identify"
+                                            VerticalAlignment="Center"
+                                            Click="ReidentifyProfileButton_Click"/>
+
+                                    </Grid>
+
+                                </Border>
+
+                                <!-- Diagnostics -->
+                                <Border
+                                    Grid.Column="1"
+                                    Padding="20"
+                                    CornerRadius="12"
+                                    Background="{ThemeResource GlassCardBrush}"
+                                    BorderBrush="{ThemeResource GlassCardStrokeBrush}"
+                                    BorderThickness="1">
+
+                                    <StackPanel Spacing="12">
+
+                                        <StackPanel Spacing="6">
+
+                                            <TextBlock
+                                                Text="Diagnostics"
+                                                FontSize="15"
+                                                FontWeight="SemiBold"/>
+
+                                            <TextBlock
+                                                Text="Logs contain switcher operations and errors only."
+                                                FontSize="11"
+                                                Opacity="0.58"
+                                                TextWrapping="Wrap"/>
+
+                                        </StackPanel>
+
+                                        <Button
+                                            x:Name="OpenLogsFolderButton"
+                                            Content="Open logs folder"
+                                            HorizontalAlignment="Left"
+                                            Click="OpenLogsFolderButton_Click"/>
+
+                                    </StackPanel>
+
+                                </Border>
+
+                            </Grid>
+
+                            <!-- Safety -->
+                            <Border
+                                Padding="20"
+                                CornerRadius="12"
+                                Background="{ThemeResource GlassCardBrush}"
+                                BorderBrush="{ThemeResource GlassCardStrokeBrush}"
+                                BorderThickness="1">
+
+                                <Grid ColumnSpacing="24">
+
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <StackPanel
+                                        Grid.Column="0"
+                                        Spacing="6">
+
+                                        <TextBlock
+                                            Text="Profile safety"
+                                            FontSize="15"
+                                            FontWeight="SemiBold"/>
+
+                                        <TextBlock
+                                            Text="Profile switching is disabled while Magia Exedra is running. Existing profile folders are never intentionally overwritten."
+                                            FontSize="12"
+                                            Opacity="0.66"
+                                            TextWrapping="Wrap"/>
+
+                                        <TextBlock
+                                            Text="Re-identifying a profile changes only the switcher's local identification state. It does not modify the profile contents."
+                                            FontSize="11"
+                                            Opacity="0.52"
+                                            TextWrapping="Wrap"/>
+
+                                    </StackPanel>
+
+                                    <ToggleSwitch
+                                        x:Name="AccountLinkWarningToggle"
+                                        Grid.Column="1"
+                                        Header="Account link reminder"
+                                        OnContent="Enabled"
+                                        OffContent="Disabled"
+                                        VerticalAlignment="Center"
+                                        Toggled="AccountLinkWarningToggle_Toggled"/>
+
+                                </Grid>
+
+                            </Border>
+
+                            <InfoBar
+                                x:Name="SettingsInfoBar"
+                                IsOpen="False"
+                                IsClosable="True"
+                                Closing="InfoBar_Closing"/>
+
+                        </StackPanel>
+
+                    </Grid>
+
+                </ScrollViewer>
+
+            </Grid>
+
+        </NavigationView>
+
+        <!-- Persistent account warning -->
+        <StackPanel
+            Grid.Row="1"
+            Orientation="Horizontal"
+            HorizontalAlignment="Right"
+            VerticalAlignment="Bottom"
+            Margin="0,0,28,18"
+            Spacing="7"
+            IsHitTestVisible="False">
+
+            <FontIcon
+                Glyph="&#xE7BA;"
+                FontSize="12"
+                Foreground="#FFE36C6C"/>
+
+            <TextBlock
+                Text="Remember to link your account to not lose any progress!"
+                FontSize="11"
+                FontWeight="SemiBold"
+                Foreground="#FFE36C6C"
+                VerticalAlignment="Center"/>
+
+        </StackPanel>
+
+    </Grid>
+
+</Window>

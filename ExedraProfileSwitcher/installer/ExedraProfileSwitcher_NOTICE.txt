@@ -1,0 +1,58 @@
+﻿EXEDRA PROFILE SWITCHER - IMPORTANT INFORMATION
+
+What this program does
+----------------------
+Exedra Profile Switcher is a small, unofficial utility for switching between
+local Magia Exedra Global and Japan profiles on the same Windows installation.
+
+The application works only with the local Magia Exedra profile folders located
+under:
+
+%USERPROFILE%\AppData\LocalLow\Aniplex
+
+It switches profiles by renaming/moving the MadokaExedra profile folder between
+the active name and the program's parked Global/Japan names.
+
+What this program does NOT do
+-----------------------------
+- It does not modify the contents of your save/profile files.
+- It does not inject code into Magia Exedra.
+- It does not modify the game executable.
+- It does not bypass authentication, networking, anti-cheat, or server systems.
+- It does not upload or transmit your account/profile data.
+
+Important safety notes
+----------------------
+- Always close Magia Exedra before switching profiles.
+- Link your Magia Exedra account before switching servers so your progress can
+  be recovered if necessary.
+- Do not manually rename or delete the profile folders while a switch/setup is
+  in progress.
+- Keep backups of important game data if you are experimenting with local files.
+
+Unofficial project notice
+-------------------------
+Exedra Profile Switcher is an unofficial fan-made utility.
+It is not affiliated with, endorsed by, or sponsored by Aniplex or the
+developers/publishers of Magia Exedra.
+
+Magia Exedra and related names, trademarks, characters, and assets belong to
+their respective owners.
+
+Credits
+-------
+Application and original branding:
+EmiiBytee
+
+Social media icons:
+Tabler Icons - https://tabler.io/icons
+Licensed under the MIT License.
+
+User interface:
+Built with Microsoft WinUI 3 / Windows App SDK.
+
+Installer:
+Built with Inno Setup.
+
+By continuing, you confirm that you have read and understood how the program
+works and the safety notes above.
